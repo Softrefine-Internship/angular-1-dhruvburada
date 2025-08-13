@@ -1,2 +1,13 @@
-<!-- <app-card /> --->
-<app-modal></app-modal>
+<div class="card-conatiner">
+  <app-card
+    *ngFor="let user of users; let i = index"
+    [user]="user"
+    (onEdit)="onEdit(i)"
+  />
+</div>
+
+<app-modal
+  *ngIf="editCardAtIndex !== null"
+  [user]="users[editCardAtIndex]"
+  (close)="onClose()"
+></app-modal>

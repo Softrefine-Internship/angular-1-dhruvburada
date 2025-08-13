@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { User } from '../User.model';
 
 @Component({
   selector: 'app-card',
@@ -6,5 +7,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./card.component.scss']
 })
 export class CardComponent {
-
+  @Input({ required: true }) user!: User;
+  @Output() onEdit = new EventEmitter();
+  onEditClick() {
+    this.onEdit.emit();
+  }
 }
